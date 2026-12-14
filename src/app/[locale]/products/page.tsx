@@ -78,7 +78,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
                 href={{ pathname: '/products/[slug]', params: { slug: product.slug } }}
                 className="card card-hover group flex flex-col overflow-hidden"
               >
-                <div className="img-frame relative aspect-[4/3] w-full overflow-hidden">
+                <div className="img-frame relative aspect-square w-full overflow-hidden">
                   <Photo
                     k={product.image}
                     alt={product.name[locale]}

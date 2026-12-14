@@ -9,6 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Photo } from '@/components/ui/Photo';
 import { CtaBand } from '@/components/ui/CtaBand';
+import { BlueNilaSelector } from '@/components/products/BlueNilaSelector';
 
 const DETAIL_COPY: Record<Locale, { packagingLabel: string; benefitsTitle: string; specsTitle: string; requestQuote: string; otherProducts: string }> = {
   en: {
@@ -123,6 +124,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
       <section className="section-pad border-t border-line/70 bg-surface/50">
         <div className="container-x">
+          {product.slug === 'blue-nila' && <BlueNilaSelector locale={locale} />}
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="card p-6 sm:p-8">
               <h2 className="h3">{c.benefitsTitle}</h2>
