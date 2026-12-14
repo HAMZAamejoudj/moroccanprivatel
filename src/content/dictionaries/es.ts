@@ -415,7 +415,7 @@ const es: Dictionary = {
         forBrands: 'Un producto distintivo y con mucha historia para marcas que buscan algo que pocos competidores ofrecen, siempre que la composición esté documentada.',
         precautions: 'Puede manchar la piel, las toallas y las superficies. Pide la composición completa y un COA para descartar colorantes no declarados.',
         concepts: ['Mascarilla ritual azul', 'Mezcla de nila y ghassoul'],
-        image: null,
+        image: 'blue-nila',
       },
       {
         key: 'sidr',

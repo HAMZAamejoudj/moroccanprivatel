@@ -418,7 +418,7 @@ const en = {
         forBrands: 'A distinctive, story-rich product for brands that want something few competitors offer, provided the composition is documented.',
         precautions: 'Can stain skin, towels and surfaces. Ask for full composition and a COA to rule out undeclared dyes.',
         concepts: ['Blue ritual mask', 'Nila & ghassoul blend'],
-        image: null,
+        image: 'blue-nila',
       },
       {
         key: 'sidr',

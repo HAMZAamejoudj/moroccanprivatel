@@ -415,7 +415,7 @@ const fr: Dictionary = {
         forBrands: "Un produit singulier, riche en histoire, pour les marques qui veulent proposer ce que peu de concurrents offrent, à condition que la composition soit documentée.",
         precautions: "Peut tacher la peau, les serviettes et les surfaces. Demandez la composition complète et un COA pour écarter tout colorant non déclaré.",
         concepts: ["Masque rituel bleu", "Mélange nila et ghassoul"],
-        image: null,
+        image: 'blue-nila',
       },
       {
         key: 'sidr',
