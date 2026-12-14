@@ -23,7 +23,7 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; v
     title: 'Choisissez un produit pour votre marque',
     subtitle: 'Comparez les références, les choix d’emballage et les documents à demander avant de valider votre projet.',
     viewDetails: 'Voir les détails',
-    metaTitle: 'Produits Marque Privée | Moroccan Private Label',
+    metaTitle: 'Produits | Marque Privée Marocaine',
     metaDesc: 'Découvrez notre catalogue en marque privée : huile d’argan, figue de Barbarie, savon noir, ghassoul et eau de rose.',
   },
   ar: {
@@ -31,7 +31,7 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; v
     title: 'اختر منتجاً لعلامتك الخاصة',
     subtitle: 'قارن المنتجات وخيارات التغليف والوثائق المطلوبة قبل اعتماد مشروع علامتك.',
     viewDetails: 'عرض التفاصيل',
-    metaTitle: 'المنتجات | Moroccan Private Label',
+    metaTitle: 'المنتجات | العلامة الخاصة المغربية',
     metaDesc: 'اكتشف منتجات العلامة الخاصة المغربية: زيت الأركان، زيت التين الشوكي، الصابون البلدي، الغاسول، وماء الورد.',
   },
   es: {
@@ -39,7 +39,7 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; v
     title: 'Elige un producto para tu marca',
     subtitle: 'Compara referencias, envases y documentos que debes solicitar antes de aprobar tu proyecto.',
     viewDetails: 'Ver detalles',
-    metaTitle: 'Productos | Moroccan Private Label',
+    metaTitle: 'Productos | Marca Propia Marroquí',
     metaDesc: 'Explora nuestro catálogo de marca propia: aceite de argán, higo chumbo, jabón negro, ghassoul y agua de rosas.',
   },
 };

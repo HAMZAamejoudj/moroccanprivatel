@@ -50,10 +50,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale, slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
+  const brandSuffix: Record<Locale, string> = {
+    en: 'Moroccan Private Label',
+    fr: 'Marque Privée Marocaine',
+    ar: 'العلامة الخاصة المغربية',
+    es: 'Marca Propia Marroquí',
+  };
   return pageMetadata({
     locale,
     hrefFor: () => ({ pathname: '/products/[slug]', params: { slug } }),
-    title: `${product.name[locale]} | Moroccan Private Label`,
+    title: `${product.name[locale]} | ${brandSuffix[locale]}`,
     image: product.image,
     description: product.shortDesc[locale],
   });

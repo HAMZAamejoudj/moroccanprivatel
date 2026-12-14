@@ -25,13 +25,13 @@ const fr: Dictionary = {
         "Guides pratiques pour créer sa marque de cosmétiques aux ingrédients marocains : choix du fournisseur, emballage, documents, marque blanche ou privée, gamme.",
     },
     contact: {
-      title: "Devis cosmétiques marque blanche | Moroccan Private Label",
+      title: "Devis cosmétiques marque blanche | Marque Privée Marocaine",
       description:
         "Parlez-nous de votre projet de marque cosmétique. Nous répondons avec des options produits, des idées d'emballage et un devis. E-mail, WhatsApp ou formulaire.",
     },
-    privacy: { title: "Politique de confidentialité | Moroccan Private Label", description: "Comment Moroccan Private Label collecte, utilise et protège les données personnelles transmises via ce site." },
-    legal: { title: "Mentions légales | Moroccan Private Label", description: "Informations sur l'éditeur et conditions d'utilisation de moroccanprivatelabel.com." },
-    notFound: { title: "Page introuvable | Moroccan Private Label", description: "La page que vous recherchez n'existe pas." },
+    privacy: { title: "Politique de confidentialité | Marque Privée Marocaine", description: "Comment Marque Privée Marocaine collecte, utilise et protège les données personnelles transmises via ce site." },
+    legal: { title: "Mentions légales | Marque Privée Marocaine", description: "Informations sur l'éditeur et conditions d'utilisation de moroccanprivatelabel.com." },
+    notFound: { title: "Page introuvable | Marque Privée Marocaine", description: "La page que vous recherchez n'existe pas." },
   },
 
   common: {

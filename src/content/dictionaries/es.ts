@@ -29,9 +29,9 @@ const es: Dictionary = {
       description:
         'Cuéntanos tu proyecto de marca de cosmética. Te responderemos con opciones de producto, propuestas de envase y un presupuesto. Por email, WhatsApp o formulario.',
     },
-    privacy: { title: 'Política de privacidad | Moroccan Private Label', description: 'Cómo Moroccan Private Label recoge, utiliza y protege los datos personales enviados a través de este sitio web.' },
-    legal: { title: 'Aviso legal | Moroccan Private Label', description: 'Información del editor y condiciones de uso de moroccanprivatelabel.com.' },
-    notFound: { title: 'Página no encontrada | Moroccan Private Label', description: 'La página que buscas no existe.' },
+    privacy: { title: 'Política de privacidad | Marca Propia Marroquí', description: 'Cómo Marca Propia Marroquí recoge, utiliza y protege los datos personales enviados a través de este sitio web.' },
+    legal: { title: 'Aviso legal | Marca Propia Marroquí', description: 'Información del editor y condiciones de uso de moroccanprivatelabel.com.' },
+    notFound: { title: 'Página no encontrada | Marca Propia Marroquí', description: 'La página que buscas no existe.' },
   },
 
   common: {
