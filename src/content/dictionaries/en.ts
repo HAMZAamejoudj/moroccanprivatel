@@ -258,6 +258,7 @@ const en = {
       blocks: [
         { title: 'Product selection', text: 'We recommend formats per product: light-protective amber glass for oils, sprays for floral waters, jars for clays, pastes and powders.' },
         { title: 'Personalised labelling', text: 'Your artwork and claims, combined with the mandatory information: product name and function, ingredient list (INCI), batch number, quantity, durability and the responsible person in your market.' },
+        { title: 'Label design & EU/US compliance', text: 'We can provide a dedicated designer to prepare your commercial labels with all European and American regulatory details, including INCI ingredients, net quantity, batch number, and expiration date.' },
         { title: 'Branding options', text: 'Consistent colour, typography and finish across every reference, so a collection reads as one brand.' },
         { title: 'Collection consistency', text: 'We plan formats together, so caps, labels and sizes match from your face oil to your hammam set.' },
       ],

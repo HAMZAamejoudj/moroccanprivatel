@@ -255,6 +255,7 @@ const es: Dictionary = {
       blocks: [
         { title: 'Selección de producto', text: 'Recomendamos formatos para cada producto: vidrio ámbar que protege de la luz para los aceites, pulverizadores para las aguas florales y tarros para arcillas, pastas y polvos.' },
         { title: 'Etiquetado personalizado', text: 'Tu diseño y tus reclamos, junto con la información obligatoria: nombre y función del producto, lista de ingredientes (INCI), número de lote, contenido, duración y persona responsable en tu mercado.' },
+        { title: 'Diseño de etiquetas y normativa UE/EE. UU.', text: 'Podemos asignarte un diseñador para preparar tus etiquetas comerciales con todos los detalles regulatorios europeos y estadounidenses, incluidos los ingredientes INCI, el contenido neto, el número de lote y la fecha de caducidad.' },
         { title: 'Opciones de marca', text: 'Color, tipografía y acabado coherentes en cada referencia, para que la colección se lea como una sola marca.' },
         { title: 'Coherencia de la colección', text: 'Planificamos los formatos en conjunto, para que tapones, etiquetas y tamaños combinen desde tu aceite facial hasta tu set de hammam.' },
       ],

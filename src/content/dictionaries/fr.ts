@@ -255,6 +255,7 @@ const fr: Dictionary = {
       blocks: [
         { title: "Choix des contenants", text: "Nous recommandons un format par produit : verre ambré protecteur de la lumière pour les huiles, vaporisateurs pour les eaux florales, pots pour les argiles, pâtes et poudres." },
         { title: "Étiquetage personnalisé", text: "Votre visuel et vos allégations, associés aux mentions obligatoires : nom et fonction du produit, liste des ingrédients (INCI), numéro de lot, contenance, durabilité et personne responsable sur votre marché." },
+        { title: "Design d'étiquettes & conformité UE/US", text: "Nous pouvons mettre un designer à votre disposition pour concevoir vos étiquettes commerciales avec toutes les mentions réglementaires européennes et américaines, incluant les ingrédients INCI, le numéro de lot et la date d'expiration." },
         { title: "Options de marque", text: "Couleurs, typographie et finitions cohérentes sur chaque référence, pour qu'une collection se lise comme une seule marque." },
         { title: "Cohérence de la collection", text: "Nous planifions les formats ensemble, pour que bouchons, étiquettes et contenances s'harmonisent, de votre huile visage à votre coffret hammam." },
       ],
