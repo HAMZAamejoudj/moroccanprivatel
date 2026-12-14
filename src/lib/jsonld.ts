@@ -12,6 +12,7 @@ export function organizationLd() {
     '@id': ORG_ID,
     name: business.name,
     url: SITE_URL,
+    logo: `${SITE_URL}/moroccan-private-label.png`,
     email: business.email,
     telephone: business.phoneE164,
     address: {

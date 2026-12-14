@@ -1,46 +1,41 @@
-# Asset inventory
+# Local image inventory (2026-12-12)
 
-All images are declared in `src/content/assets.ts`. Run `npm run assets:fetch` on a machine with normal internet access to download every original into `public/images/…`; the site then serves the local copies automatically (no code change). Until then, images load from their original URLs via `next/image`.
+All runtime image references are local `/images/...` paths. The former hand/three-bottle photograph has been removed from active code and is excluded from this release. No cached copy of that photograph is included. The cache was inspected only to recover legitimate existing site visuals.
 
-## Recovered from moroccanprivatelabel.com (current site)
+| Key | Source | Status |
+|---|---|---|
+| hero-products | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| ghassoul-powder | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| rose-petals | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| herbal-powders | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| argan-nuts | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| packaging-argan | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| sourcing-powders | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| cooperative | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| prickly-pear | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| ghassoul | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| black-soap | Original uploaded ZIP Next image cache, matched by content and former asset mapping | Existing website image; owner to confirm rights |
+| brand-packaging-concept | Existing private-label-concept.webp from the prior Nila project | Illustrative mockup, not actual company product |
+| pay-attijariwafa | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-| Key | Original file | Size | Local path | Used on |
-|---|---|---|---|---|
-| hero-products | /privet_label12.jpg | 1080×773 | hero/rose-argan-ghassoul-products.jpg | Home hero slide 1, Home & PL "facial skincare" tile, Contact, Blog "start-brand", default OG image |
-| ghassoul-powder | /Rhassoul-clay-for-hair.jpeg | 1280×1280 | ingredients/ghassoul-clay-powder.jpeg | Hair care collection |
-| rose-petals | /rose-damascena.jpg | 1200×782 | ingredients/damask-rose-petals.jpg | Benefits hero, Home ingredients, Benefits rose water |
-| herbal-powders | /Herbal Powders.jpg | 1600×1600 | ingredients/sidr-herbal-powder.jpg | Traditional powders (cropped to the lower photo area, banner text excluded), Benefits sidr |
-| pay-* (6) | /paiment/… | various | brand/payment/… | Footer, Private Label shipping section |
-| ship-* (6) | /paiment/… | various | brand/shipping/… | Footer, Private Label shipping section |
+| pay-westernunion | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-## From moroccanorganica.com (sister site, same owner — confirm usage rights)
+| pay-moneygram | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-| Key | Original file | Size | Local path | Used on |
-|---|---|---|---|---|
-| argan-nuts | /images/slider/hero-authentic-argan-oil.webp | 1600×1033 | ingredients/argan-nuts.webp | Home hero slide 2, botanical oils, Benefits argan, Blog "argan-line" |
-| packaging-argan | /images/private-label-argan.webp | 1024×979 | packaging/private-label-argan-bottles.webp | Home hero slide 3, Home packaging, PL hero, Blog "private-vs-white", CTA bands |
-| brand-hand-bottle | /moroccan-beauty-organic-home.webp | 1200×1600 | packaging/branded-dropper-bottle.webp | Home intro, PL packaging, Blog "packaging" |
-| sourcing-powders | /images/contact/bulk-ingredients.webp | 800×600 | manufacturing/ingredient-preparation.webp | Blog "supplier" |
-| cooperative | /images/slider/moroccan-organica-cooperative (1).webp | 500×359 | manufacturing/argan-cooperative.webp | PL quality section, Blog "documents" (low resolution — replace) |
-| prickly-pear | /images/slider/slide_4.webp | 1600×1200 | ingredients/prickly-pear-fruit.webp | Benefits, Blog "prickly-pear" |
-| ghassoul | /images/slider/slide_5.webp | 1600×1200 | ingredients/ghassoul-clay-pieces.webp | Hammam collection, Benefits ghassoul |
-| black-soap | /images/slider/slide_6.webp | 1600×1200 | ingredients/beldi-black-soap.webp | Body care collection, Benefits black soap, Blog "hammam" |
+| pay-wise | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-## Deliberately NOT reused
+| pay-cards | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-| File | Reason |
-|---|---|
-| /argan oil.jpg, /organic-prickly-pear-seed-oil-wholesale.jpg, /black soap.jpg (current site) | Promotional banners with "Bulk Buy & Save", wholesale messaging, MoroccanOrganica branding and USDA/AB/**FDA** badges. An FDA badge on a cosmetic implies an approval that does not exist; wholesale messaging conflicts with this site's positioning. |
-| /favicon.ico (current site) | It is the default Vercel triangle, not a brand asset. Replaced by `src/app/icon.svg` (emblem from the new wordmark). |
-| moroccanorganica slide_7 (IBC totes with ECOCERT/USDA overlay), slide_3 (trucks) | Wholesale/bulk imagery, certification logos baked into the image. |
+| pay-stripe | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-## Logo
-No logo file exists on the current site — the header logo was plain text ("MoroccanPrivate Label"). The new site formalises it as a typographic wordmark (Manrope Light/Bold) with a geometric emblem inspired by the Moroccan eight-point star (`src/components/ui/Wordmark.tsx`). Replace with a professionally designed logo when available.
+| ship-fedex | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
 
-## Photography gaps (recommended shoot list)
-1. Private-label range shot: 6–8 finished products in client-style packaging on a neutral background (hero, packaging).
-2. Packaging formats: dropper bottles, spray bottles, jars, tubs — individually, for the packaging section.
-3. Lab / filling line / quality control (supports "in-house lab" claim visually).
-4. Prickly pear seed oil product shot; nila, sidr, indigo powders (no text overlays).
-5. Hammam ritual set and spa use.
-6. 16:9 editorial images for each blog article (currently re-using ingredient photography).
+| ship-aramex | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
+
+| ship-tnt | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
+
+| ship-ems | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
+
+| ship-chronopost | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |
+
+| ship-dhl | Existing Nila project payment/shipping asset | Logo; verify permission and current relationship |

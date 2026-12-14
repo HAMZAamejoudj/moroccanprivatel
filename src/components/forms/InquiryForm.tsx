@@ -14,6 +14,7 @@ type Props = {
   moq: number;
   locale: string;
   defaultCollection?: string;
+  defaultMessage?: string;
   compact?: boolean;
 };
 
@@ -21,7 +22,7 @@ type Status = 'idle' | 'sending' | 'success' | 'error' | 'not_configured' | 'rat
 
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
-export function InquiryForm({ t, collections, contact, moq, locale, defaultCollection, compact }: Props) {
+export function InquiryForm({ t, collections, contact, moq, locale, defaultCollection, defaultMessage, compact }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>('idle');
   const startedAt = useRef<number>(0);
@@ -225,7 +226,7 @@ export function InquiryForm({ t, collections, contact, moq, locale, defaultColle
         </div>
       </div>
 
-      <div>{label('message')}<textarea {...fieldProps('message')} rows={5} required className="field resize-y" placeholder={t.placeholders.message} />{errEl('message')}</div>
+      <div>{label('message')}<textarea {...fieldProps('message')} defaultValue={defaultMessage} rows={5} required className="field resize-y" placeholder={t.placeholders.message} />{errEl('message')}</div>
 
       {/* Honeypot: hidden from people and assistive tech */}
       <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0 [clip-path:inset(50%)]">

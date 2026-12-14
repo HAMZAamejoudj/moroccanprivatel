@@ -160,7 +160,7 @@ export default async function PrivateLabelPage({ params }: PageProps<'/[locale]/
             <h2 id="packaging-title" className="h2 text-balance">{p.packaging.title}</h2>
             <p className="lead mt-5">{p.packaging.intro}</p>
             <div className="img-frame mt-10 aspect-[4/5]">
-              <Photo k="brand-hand-bottle" alt={t.home.intro.imageAlt} sizes="(min-width:1024px) 38vw, 100vw" />
+              <Photo k="brand-packaging-concept" alt={t.home.intro.imageAlt} sizes="(min-width:1024px) 38vw, 100vw" />
             </div>
           </div>
           <div className="grid content-start gap-x-10 lg:col-span-7 lg:pt-28">

@@ -43,7 +43,7 @@ export const articles: ArticleMeta[] = [
     slugs: { en: 'choose-private-label-cosmetics-supplier-morocco', ar: 'choose-private-label-cosmetics-supplier-morocco', fr: 'choisir-fournisseur-cosmetiques-marque-privee-maroc', es: 'elegir-proveedor-cosmetica-marca-propia-marruecos' },
   },
   {
-    key: 'packaging', category: 'packaging', image: 'brand-hand-bottle', published: LAUNCH, updated: LAUNCH,
+    key: 'packaging', category: 'packaging', image: 'brand-packaging-concept', published: LAUNCH, updated: LAUNCH,
     related: ['argan-line', 'prickly-pear', 'hammam'],
     slugs: { en: 'cosmetic-packaging-guide-oils-clays-soaps', ar: 'cosmetic-packaging-guide-oils-clays-soaps', fr: 'guide-emballage-cosmetique-huiles-argiles-savons', es: 'guia-envases-cosmeticos-aceites-arcillas-jabones' },
   },
@@ -53,7 +53,7 @@ export const articles: ArticleMeta[] = [
     slugs: { en: 'launch-argan-oil-skincare-line', ar: 'launch-argan-oil-skincare-line', fr: 'lancer-gamme-soins-huile-argan', es: 'lanzar-linea-cosmetica-aceite-argan' },
   },
   {
-    key: 'prickly-pear', category: 'ingredients', image: 'prickly-pear', published: LAUNCH, updated: LAUNCH,
+    key: 'prickly-pear', category: 'ingredients', image: 'prickly-pear-blog', published: LAUNCH, updated: LAUNCH,
     related: ['argan-line', 'packaging', 'supplier'],
     slugs: { en: 'prickly-pear-seed-oil-private-label-collection', ar: 'prickly-pear-seed-oil-private-label-collection', fr: 'collection-huile-figue-de-barbarie-marque-privee', es: 'coleccion-aceite-semilla-higo-chumbo-marca-propia' },
   },

@@ -13,28 +13,28 @@ import { CtaBand } from '@/components/ui/CtaBand';
 const DETAIL_COPY: Record<Locale, { packagingLabel: string; benefitsTitle: string; specsTitle: string; requestQuote: string; otherProducts: string }> = {
   en: {
     packagingLabel: 'Packaging options',
-    benefitsTitle: 'Key Benefits',
+    benefitsTitle: 'Your private-label brief',
     specsTitle: 'Technical Specifications',
     requestQuote: 'Request Private Label Quote',
     otherProducts: 'More Private Label Products',
   },
   fr: {
     packagingLabel: 'Options d’emballage',
-    benefitsTitle: 'Points Forts',
+    benefitsTitle: 'Votre cahier des charges',
     specsTitle: 'Spécifications Techniques',
     requestQuote: 'Demander un devis Marque Privée',
     otherProducts: 'Autres Produits en Marque Privée',
   },
   ar: {
     packagingLabel: 'خيارات التغليف',
-    benefitsTitle: 'أبرز الفوائد',
+    benefitsTitle: 'متطلبات مشروع علامتك',
     specsTitle: 'المواصفات التقنية',
     requestQuote: 'اطلب عرض سعر لعلامتك الخاصة',
     otherProducts: 'منتجات أخرى للعلامة الخاصة',
   },
   es: {
     packagingLabel: 'Opciones de envase',
-    benefitsTitle: 'Beneficios Clave',
+    benefitsTitle: 'Tu proyecto de marca propia',
     specsTitle: 'Especificaciones Técnicas',
     requestQuote: 'Solicitar Presupuesto',
     otherProducts: 'Más Productos de Marca Propia',
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     locale,
     hrefFor: () => ({ pathname: '/products/[slug]', params: { slug } }),
     title: `${product.name[locale]} | Moroccan Private Label`,
+    image: product.image,
     description: product.shortDesc[locale],
   });
 }
@@ -65,7 +66,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   const t = await getDictionary(locale);
   const c = DETAIL_COPY[locale];
-  const related = PRODUCTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const related = PRODUCTS.filter((p) => p.slug !== slug).sort((a, b) => Number(b.collection === product.collection) - Number(a.collection === product.collection)).slice(0, 3);
 
   return (
     <>
@@ -110,7 +111,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn btn-primary">
+                <Link href={{ pathname: '/contact', query: { product: product.slug } }} className="btn btn-primary">
                   {c.requestQuote}
                   <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
                 </Link>

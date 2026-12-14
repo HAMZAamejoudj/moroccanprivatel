@@ -38,7 +38,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const t = await getDictionary(locale);
   const h = t.home;
   const slideKeys: { k: AssetKey; pos?: string }[] = [{ k: 'hero-products', pos: '55% 70%' }, { k: 'argan-nuts' }, { k: 'packaging-argan', pos: '50% 40%' }];
-  const slides = h.hero.slides.map((s, i) => ({ ...s, src: img(slideKeys[i].k).src, position: slideKeys[i].pos }));
+  const slides = h.hero.slides.map((s, i) => ({ ...s, src: img(slideKeys[i].k).src, illustrative: img(slideKeys[i].k).illustrative, position: slideKeys[i].pos }));
   const latest = await Promise.all(articles.slice(0, 3).map((a) => cardFor(a, locale, t)));
   const faqItems = h.faq.items.map((i) => ({ q: i.q, a: fill(i.a) }));
   const url = urlFor(locale, '/');
@@ -85,7 +85,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="container-x section" aria-labelledby="intro-title">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="img-frame aspect-[4/5] lg:col-span-5">
-            <Photo k="brand-hand-bottle" alt={h.intro.imageAlt} sizes="(min-width:1024px) 38vw, 100vw" position="50% 45%" />
+            <Photo k="brand-packaging-concept" alt={h.intro.imageAlt} sizes="(min-width:1024px) 38vw, 100vw" position="50% 45%" />
           </div>
           <div className="lg:col-span-7">
             <p className="eyebrow mb-4">{h.intro.eyebrow}</p>
@@ -148,12 +148,48 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </div>
       </section>
 
+      {/* Video Showcase */}
+      <section className="rule" aria-labelledby="video-title">
+        <div className="container-x section grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="img-frame mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-2xl bg-black">
+              <video
+                src="/videos/moroccan-process.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <p className="eyebrow mb-4">Moroccan origin</p>
+            <h2 id="video-title" className="h2 text-balance">From Moroccan orchards to your private label line</h2>
+            <p className="lead mt-5">
+              Every batch starts at the harvest. Our prickly pear fruit is sourced directly from Moroccan groves, cold-pressed for purity, and prepared for private label skincare formulations with full batch traceability.
+            </p>
+            <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+              <div>
+                <dt className="h3">Cold-pressed extraction</dt>
+                <dd className="mt-1.5 text-[0.9375rem] text-muted">First cold press preserves vitamin E, essential fatty acids and natural antioxidants.</dd>
+              </div>
+              <div>
+                <dt className="h3">Batch traceability</dt>
+                <dd className="mt-1.5 text-[0.9375rem] text-muted">COA and SDS documentation prepared per production batch for export and retail.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* Packaging */}
       <section className="rule" aria-labelledby="packaging-title">
         <div className="container-x section grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="img-frame aspect-square lg:col-span-6 lg:aspect-auto lg:min-h-[38rem]">
             <Photo k="packaging-argan" alt={h.packaging.imageAlt} sizes="(min-width:1024px) 48vw, 100vw" />
-            <p className="glass absolute bottom-5 start-5 max-w-[16rem] rounded-2xl px-4 py-3 text-sm font-medium">{h.packaging.note}</p>
+            <p className="glass absolute top-5 start-5 max-w-[16rem] rounded-2xl px-4 py-3 text-sm font-medium">{h.packaging.note}</p>
           </div>
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="eyebrow mb-4">{h.packaging.eyebrow}</p>

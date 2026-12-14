@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fmt } from '@/lib/format';
 
-type Slide = { src: string; alt: string; caption: string; position?: string };
+type Slide = { illustrative?: boolean; src: string; alt: string; caption: string; position?: string };
 type Labels = { pause: string; play: string; prev: string; next: string; goTo: string; region: string };
 
 const INTERVAL = 5000;
@@ -50,7 +50,7 @@ export function HeroSlider({ slides, labels }: { slides: Slide[]; labels: Labels
     >
       {slides.map((s, i) => (
         <div
-          key={s.src}
+          key={i}
           role="group"
           aria-roledescription="slide"
           aria-label={fmt(labels.goTo, { n: i + 1, total })}
@@ -60,9 +60,10 @@ export function HeroSlider({ slides, labels }: { slides: Slide[]; labels: Labels
           {loaded.has(i) && (
             <Image
               src={s.src}
-              alt={s.alt}
+              alt={s.illustrative ? '' : s.alt}
               fill
-              priority={i === 0}
+              unoptimized
+              loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={i === 0 ? 'high' : 'low'}
               sizes="(min-width: 1024px) 56vw, 100vw"
               className="object-cover"

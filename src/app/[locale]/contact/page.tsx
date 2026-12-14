@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/routing';
 import { getDictionary } from '@/lib/dictionary';
 import { pageMetadata, urlFor } from '@/lib/seo';
 import { breadcrumbLd, webPageLd } from '@/lib/jsonld';
+import { getProduct } from '@/content/products';
 import { business } from '@/content/business-facts';
 import { Photo } from '@/components/ui/Photo';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -17,11 +18,14 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/contact'
   return pageMetadata({ locale, hrefFor: () => '/contact', title: t.meta.contact.title, description: t.meta.contact.description, image: 'hero-products' });
 }
 
-export default async function ContactPage({ params }: PageProps<'/[locale]/contact'>) {
+export default async function ContactPage({ params, searchParams }: PageProps<'/[locale]/contact'>) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getDictionary(locale);
   const c = t.contact;
+  const query = await searchParams;
+  const product = typeof query.product === 'string' ? getProduct(query.product) : undefined;
+  const briefLabel = { en: 'Product reference', fr: 'Produit souhaité', ar: 'المنتج المطلوب', es: 'Producto solicitado' }[locale];
   const url = urlFor(locale, '/contact');
   const a = business.address;
   const rows = [
@@ -85,7 +89,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
           <div className="order-1 min-w-0 lg:order-2 lg:col-span-8">
             <div className="rounded-[var(--radius-xl)] border border-line bg-surface p-6 sm:p-10">
               <h2 className="mb-8 text-2xl font-semibold tracking-[-0.02em] rtl:tracking-normal">{c.formTitle}</h2>
-              <InquiryBlock t={t} locale={locale} />
+              <InquiryBlock t={t} locale={locale} defaultCollection={product?.collection} defaultMessage={product ? `${briefLabel}: ${product.name[locale]}\n\n` : undefined} />
             </div>
           </div>
         </div>

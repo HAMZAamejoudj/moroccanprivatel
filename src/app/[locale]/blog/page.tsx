@@ -14,7 +14,7 @@ import { CtaBand } from '@/components/ui/CtaBand';
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog'>): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getDictionary(locale);
-  return pageMetadata({ locale, hrefFor: () => '/blog', title: t.meta.blog.title, description: t.meta.blog.description, image: 'brand-hand-bottle' });
+  return pageMetadata({ locale, hrefFor: () => '/blog', title: t.meta.blog.title, description: t.meta.blog.description, image: 'brand-packaging-concept' });
 }
 
 export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) {

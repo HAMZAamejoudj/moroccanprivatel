@@ -1,3 +1,7 @@
+# Updated release notes — image and SEO correction
+
+All runtime photography is now bundled locally in `public/images`; `npm run assets:fetch` is a local completeness check and does not download external images. The former hand-and-bottles photo is excluded. See `docs/IMAGE-AND-DOORWAY-REVIEW.md` for the source inventory, limitations and SEO findings. Follow original environment setup instructions below; older asset-fetch descriptions are superseded.
+
 # MoroccanPrivateLabel.com — Next.js website
 
 A four-language (EN / FR / AR / ES) B2B private-label cosmetics site: Home, Private Label, Benefits, Blog (8 articles), Contact and legal pages.

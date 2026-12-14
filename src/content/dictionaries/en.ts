@@ -100,19 +100,15 @@ const en = {
     intro: {
       eyebrow: 'Your brand starts here',
       title: 'A Moroccan partner for brands that want ingredients with a story',
-      paragraphs: [
-        'Moroccan Private Label develops cosmetics that leave our facility in Marrakech carrying your name, not ours. We work with Moroccan ingredients we know well (argan oil, prickly pear seed oil, ghassoul clay, Damask rose water, beldi black soap and traditional herbal powders) and turn them into finished products in your packaging.',
-        'Private label means you choose a proven product or formula, we adapt it where needed, and it is filled, labelled and documented under your brand. You own the brand and the customer relationship; we handle sourcing, production, quality documents and export.',
-        'Moroccan ingredients give a collection something many lines lack: a clear origin, a heritage of real use in the hammam and at home, and raw materials that customers already search for by name.',
-      ],
+      paragraphs: ["Start with your brand brief: target market, products, quantity, packaging and label artwork. This site is dedicated to planning branded cosmetic projects rather than buying a general wholesale assortment.", "Compare existing formulations, white-label options and custom development. Before production, approve a sample, the product specification, packaging and applicable documentation in a written quotation.", "For Moroccan ingredients such as argan oil, prickly pear seed oil and ghassoul, we help you decide how the finished reference should fit your brand. Confirm each product’s formula, claims and availability before ordering."],
       forTitle: 'Built for',
       forList: ['First-time beauty founders', 'Established cosmetic brands', 'Spas, hammams and hotels', 'Retailers, importers and distributors'],
-      imageAlt: 'Hand holding a branded amber dropper bottle in front of a stack of traditional woven baskets',
+      imageAlt: "Illustrative packaging concept for a Moroccan cosmetic collection",
     },
     collections: {
       eyebrow: 'Cosmetic collections',
       title: 'Six product families to build your range from',
-      description: 'Start with one hero product or a full line. Every family can be personalised in formula, scent, format and packaging.',
+      description: "Start with a single reference or a collection. Formula, fragrance and packaging options are confirmed for each project.",
       items: [
         { key: 'face', title: 'Facial skincare', text: 'Face oils, serums and toners built on argan, prickly pear seed oil and rose water.' },
         { key: 'body', title: 'Body care', text: 'Body oils, black soap and clay treatments for daily rituals and spa menus.' },
@@ -158,7 +154,7 @@ const en = {
         { key: 'ghassoul', name: 'Ghassoul clay', text: 'A mineral clay from the Middle Atlas, traditionally used to wash skin and hair.' },
         { key: 'rose', name: 'Damask rose water', text: 'The floral water from distilling Rosa × damascena, a toner and fragrance in one.' },
         { key: 'blackSoap', name: 'Beldi black soap', text: 'A soft olive-oil soap paste, the first step of the Moroccan hammam.' },
-        { key: 'powders', name: 'Traditional powders', text: 'Nila, sidr and indigo, plant powders with a long history in Moroccan beauty rituals.' },
+        { key: 'powders', name: 'Traditional powders', text: 'Traditional powders including sidr and indigo; confirm the exact identity of any material sold as Nila before approving a formula.' },
       ],
       cta: 'Read the full ingredient guide',
     },

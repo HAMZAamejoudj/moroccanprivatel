@@ -97,19 +97,15 @@ const es: Dictionary = {
     intro: {
       eyebrow: 'Tu marca empieza aquí',
       title: 'Un socio marroquí para marcas que buscan ingredientes con historia',
-      paragraphs: [
-        'Moroccan Private Label desarrolla cosméticos que salen de nuestras instalaciones en Marrakech con tu nombre, no con el nuestro. Trabajamos con ingredientes marroquíes que conocemos bien (aceite de argán, aceite de semilla de higo chumbo, arcilla ghassoul, agua de rosas de Damasco, jabón negro beldi y polvos de plantas tradicionales) y los convertimos en productos terminados en tus envases.',
-        'Marca propia significa que eliges un producto o una fórmula probados, nosotros los adaptamos si hace falta, y se envasan, etiquetan y documentan con tu marca. La marca y la relación con el cliente son tuyas; nosotros nos ocupamos del aprovisionamiento, la producción, los documentos de calidad y la exportación.',
-        'Los ingredientes marroquíes aportan a una colección algo que a muchas líneas les falta: un origen claro, una tradición de uso real en el hammam y en casa, y materias primas que los clientes ya buscan por su nombre.',
-      ],
+      paragraphs: ["Empieza con tu proyecto: mercado, productos, cantidades, envase y diseño de etiqueta. Este sitio se dedica a proyectos cosméticos de marca propia, no a compras generales al por mayor.", "Compara fórmulas existentes, marca blanca y desarrollo personalizado. Antes de producir, aprueba la muestra, especificaciones, envase y documentación aplicable en un presupuesto escrito.", "Para ingredientes como argán, higo chumbo y ghassoul, define el producto acabado que encaja en tu gama. Confirma fórmula, declaraciones y disponibilidad antes de pedir."],
       forTitle: 'Pensado para',
       forList: ['Emprendedores que lanzan su primera marca de belleza', 'Marcas de cosmética consolidadas', 'Spas, hammams y hoteles', 'Minoristas, importadores y distribuidores'],
-      imageAlt: 'Mano sosteniendo un frasco cuentagotas ámbar con marca delante de una pila de cestas tejidas tradicionales',
+      imageAlt: "Concepto ilustrativo de envase para una colección cosmética marroquí",
     },
     collections: {
       eyebrow: 'Colecciones cosméticas',
       title: 'Seis familias de producto para construir tu gama',
-      description: 'Empieza con un producto estrella o con una línea completa. Cada familia se puede personalizar en fórmula, aroma, formato y envase.',
+      description: "Empieza con una referencia o una gama. Las opciones de fórmula, aroma y envase se confirman por proyecto.",
       items: [
         { key: 'face', title: 'Cuidado facial', text: 'Aceites faciales, sérums y tónicos a base de argán, aceite de semilla de higo chumbo y agua de rosas.' },
         { key: 'body', title: 'Cuidado corporal', text: 'Aceites corporales, jabón negro y tratamientos con arcilla para rituales diarios y cartas de spa.' },

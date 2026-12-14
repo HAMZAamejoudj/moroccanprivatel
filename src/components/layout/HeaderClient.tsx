@@ -101,7 +101,7 @@ export function HeaderClient({ locale, nav, cta, labels, slugMap }: Props) {
     document.documentElement.style.overflow = open ? 'hidden' : '';
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.documentElement.style.overflow = ''; };
   }, [open]);
 
   const isActive = (href: StaticPathname) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
@@ -113,7 +113,7 @@ export function HeaderClient({ locale, nav, cta, labels, slugMap }: Props) {
         <div className={`container-x !px-0`}>
           <div className={`flex h-28 items-center justify-between gap-4 rounded-full ps-6 pe-3 transition-all duration-500 ${scrolled || open ? 'glass' : 'border border-transparent'}`}>
             <Link href="/" className="shrink-0 rounded-full">
-              <img src="/moroccan-private-label.svg" alt="Moroccan Private Label" className="h-24 w-auto" />
+              <Wordmark />
             </Link>
             <nav aria-label={labels.mainNav} className="hidden lg:block">
               <ul className="flex items-center gap-1">

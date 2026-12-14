@@ -97,19 +97,15 @@ const fr: Dictionary = {
     intro: {
       eyebrow: "Votre marque commence ici",
       title: "Un partenaire marocain pour les marques qui veulent des ingrédients avec une histoire",
-      paragraphs: [
-        "Moroccan Private Label développe des cosmétiques qui quittent notre site de Marrakech sous votre nom, pas le nôtre. Nous travaillons des ingrédients marocains que nous connaissons bien (huile d'argan, huile de pépins de figue de Barbarie, ghassoul, eau de rose de Damas, savon noir beldi et poudres de plantes traditionnelles) et les transformons en produits finis dans votre emballage.",
-        "En marque privée, vous choisissez un produit ou une formule éprouvés, nous l'adaptons si nécessaire, puis il est conditionné, étiqueté et documenté sous votre marque. La marque et la relation client vous appartiennent ; nous gérons l'approvisionnement, la production, les documents qualité et l'export.",
-        "Les ingrédients marocains apportent à une gamme ce qui manque à beaucoup d'autres : une origine claire, un véritable héritage d'usage au hammam et à la maison, et des matières premières que les clients recherchent déjà par leur nom.",
-      ],
+      paragraphs: ["Commencez par votre cahier des charges : marché, produits, quantités, emballage et maquette d’étiquette. Ce site est consacré aux projets cosmétiques à votre marque plutôt qu’aux achats en gros d’un assortiment général.", "Comparez les formules existantes, la marque blanche et le développement sur mesure. Avant production, validez l’échantillon, les spécifications, l’emballage et les documents applicables dans un devis écrit.", "Pour l’argan, la figue de Barbarie et le ghassoul, définissez le produit fini qui correspond à votre gamme. Confirmez la formule, les allégations et la disponibilité avant commande."],
       forTitle: "Pensé pour",
       forList: ["Les créateurs qui lancent leur première marque de beauté", "Les marques cosmétiques établies", "Les spas, hammams et hôtels", "Les détaillants, importateurs et distributeurs"],
-      imageAlt: "Main tenant un flacon compte-gouttes ambré de marque devant une pile de paniers tressés traditionnels",
+      imageAlt: "Concept illustratif de conditionnement pour une gamme cosmétique marocaine",
     },
     collections: {
       eyebrow: "Collections cosmétiques",
       title: "Six familles de produits pour construire votre gamme",
-      description: "Commencez par un produit phare ou une gamme complète. Chaque famille se personnalise en formule, parfum, format et emballage.",
+      description: "Commencez par une référence ou une gamme. Les possibilités de formule, parfum et emballage sont confirmées pour chaque projet.",
       items: [
         { key: 'face', title: "Soins du visage", text: "Huiles visage, sérums et lotions toniques à base d'argan, d'huile de figue de Barbarie et d'eau de rose." },
         { key: 'body', title: "Soins du corps", text: "Huiles corporelles, savon noir et soins à l'argile pour les rituels du quotidien et les cartes de soins des spas." },

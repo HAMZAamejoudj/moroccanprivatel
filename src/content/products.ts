@@ -9,6 +9,7 @@ export type ProductSpec = {
 export type Product = {
   slug: string;
   image: AssetKey;
+  collection: "face" | "body" | "hair" | "oils" | "hammam" | "powders";
   category: Record<Locale, string>;
   name: Record<Locale, string>;
   shortDesc: Record<Locale, string>;
@@ -21,583 +22,731 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
-    slug: 'organic-argan-oil',
-    image: 'packaging-argan',
-    category: {
-      en: 'Carrier Oils',
-      fr: 'Huiles Végétales',
-      ar: 'الزيوت الطبيعية',
-      es: 'Aceites Vegetales',
+    "slug": "organic-argan-oil",
+    "image": "argan-nuts",
+    "collection": "oils",
+    "category": {
+      "en": "Botanical oils",
+      "fr": "Huiles végétales",
+      "ar": "زيوت نباتية",
+      "es": "Aceites vegetales"
     },
-    name: {
-      en: '100% Pure Organic Argan Oil',
-      fr: 'Huile d’Argan Bio 100% Pure',
-      ar: 'زيت الأركان العضوي النقي 100%',
-      es: 'Aceite de Argán Orgánico 100% Puro',
+    "name": {
+      "en": "Argan oil for your brand",
+      "fr": "Huile d’argan pour votre marque",
+      "ar": "زيت الأركان لعلامتك التجارية",
+      "es": "Aceite de argán para tu marca"
     },
-    shortDesc: {
-      en: 'Cold-pressed, deodorized or virgin cosmetic argan oil sourced directly from women-led cooperatives in Souss-Massa.',
-      fr: 'Huile d’argan cosmétique pressée à froid, vierge ou désodorisée, issue de coopératives du Souss-Massa.',
-      ar: 'زيت أركان تجميلي معصور على البارد من تعاونيات سوس ماسة، متوفر بكر أو منزوع الرائحة.',
-      es: 'Aceite de argán cosmético prensado en frío, virgen o desodorizado, de cooperativas de Souss-Massa.',
+    "shortDesc": {
+      "en": "Plan a face, hair or body oil under your own label.",
+      "fr": "Préparez une huile visage, cheveux ou corps sous votre marque.",
+      "ar": "خطط لزيت الوجه أو الشعر أو الجسم باسم علامتك.",
+      "es": "Planifica un aceite facial, capilar o corporal con tu marca."
     },
-    description: {
-      en: 'Our flagship cosmetic-grade Moroccan Argan Oil is cold-pressed from unroasted kernels to preserve its high concentration of vitamin E (tocopherols), essential fatty acids (oleic and linoleic), and antioxidants. Supplied with full traceability, batch COA, and SDS documentation for EU, UK, US, and GCC compliance.',
-      fr: 'Notre huile d’argan cosmétique phare est pressée à froid à partir d’amandons non torréfiés afin de préserver sa richesse en vitamine E, acides gras essentiels et antioxydants. Livrée avec traçabilité complète, COA et FDS.',
-      ar: 'زيت الأركان التجميلي المغربي معصور على البارد من حبات غير محمصة للحفاظ على تركيزه العالي من فيتامين E والأحماض الدهنية الأساسية ومضادات الأكسدة. يُسلّم مع شهادة التحليل (COA) وصحيفة بيانات السلامة (SDS).',
-      es: 'Nuestro aceite de argán cosmético se prensa en frío a partir de almendras sin tostar para preservar su vitamina E, ácidos grasos esenciales y antioxidantes. Incluye trazabilidad completa, COA y FDS.',
+    "description": {
+      "en": "Choose the cosmetic grade, intended application and bottle before approving a sample. Ask for the ingredient declaration, oxidation specification and any applicable organic certificate; agree the closure, fill volume and label before ordering.",
+      "fr": "Choisissez le grade cosmétique, l’usage et le flacon avant de valider un échantillon. Demandez la déclaration des ingrédients, les critères d’oxydation et le certificat biologique applicable ; convenez de la fermeture, du volume et de l’étiquette.",
+      "ar": "اختر الدرجة التجميلية والاستعمال والعبوة قبل اعتماد العينة. اطلب بيان المكونات ومواصفات الأكسدة والشهادة العضوية عند انطباقها، وحدد الغطاء والحجم والملصق.",
+      "es": "Elige el grado cosmético, el uso y el frasco antes de aprobar una muestra. Solicita la declaración de ingredientes, los criterios de oxidación y el certificado ecológico aplicable; acuerda el cierre, volumen y etiqueta."
     },
-    moq: {
-      en: 'MOQ: 50 units',
-      fr: 'MOQ : 50 unités',
-      ar: 'الحد الأدنى: 50 وحدة',
-      es: 'MOQ: 50 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '30 ml, 50 ml, 100 ml amber/frosted glass dropper or pump',
-      fr: 'Flacon verre ambré ou dépoli 30 ml, 50 ml, 100 ml (pipette ou pompe)',
-      ar: 'قنينات زجاجية 30 مل، 50 مل، 100 مل مع قطارة أو مضخة',
-      es: 'Frasco de vidrio ámbar o esmerilado de 30 ml, 50 ml, 100 ml',
+    "packaging": {
+      "en": "Dropper or pump bottle; size and closure subject to quotation.",
+      "fr": "Flacon compte-gouttes ou pompe ; taille et fermeture sur devis.",
+      "ar": "عبوة بقطارة أو مضخة؛ الحجم والغطاء حسب العرض.",
+      "es": "Frasco con gotero o bomba; tamaño y cierre según presupuesto."
     },
-    benefits: {
-      en: [
-        'Deeply nourishes skin barrier without clogging pores (non-comedogenic)',
-        'Restores shine, softness, and elasticity to dry or damaged hair',
-        'Rich in natural tocopherols and squalene for anti-aging formulations',
-        'Available in virgin nutty aroma or gently deodorized neutral finish',
+    "benefits": {
+      "en": [
+        "Choose face, hair or body positioning.",
+        "Compare virgin and deodorized grades if offered.",
+        "Check bottle compatibility and oxidation limits."
       ],
-      fr: [
-        'Nourrit intensément la barrière cutanée sans obstruer les pores',
-        'Redonne brillance, douceur et élasticité aux cheveux secs ou abîmés',
-        'Riche en tocophérols naturels et squalène pour les soins anti-âge',
-        'Disponible en version vierge ou désodorisée neutre',
+      "fr": [
+        "Définir le positionnement visage, cheveux ou corps.",
+        "Comparer les grades vierge et désodorisé si disponibles.",
+        "Vérifier le flacon et les limites d’oxydation."
       ],
-      ar: [
-        'يغذي البشرة بعمق دون سد المسام',
-        'يعيد اللمعان والنعومة والمرونة للشعر الجاف والتالف',
-        'غني بفيتامين E الطبيعي ومضادات الأكسدة لمكافحة علامات التقدم في السن',
-        'متوفر بنسخة بكر طبيعية أو منزوعة الرائحة',
+      "ar": [
+        "حدد استعمال الوجه أو الشعر أو الجسم.",
+        "قارن الدرجة البكر والمنزوعة الرائحة إن توفرت.",
+        "تحقق من توافق العبوة وحدود الأكسدة."
       ],
-      es: [
-        'Nutre profundamente la barrera cutánea sin obstruir los poros',
-        'Devuelve el brillo, suavidad y elasticidad al cabello seco o dañado',
-        'Rico en tocoferoles naturales y escualeno para fórmulas antiedad',
-        'Disponible en versión virgen o desodorizada neutra',
-      ],
+      "es": [
+        "Define el uso facial, capilar o corporal.",
+        "Compara grados virgen y desodorizado si existen.",
+        "Comprueba la compatibilidad del frasco y la oxidación."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Argania Spinosa Kernel Oil' },
-        { label: 'Origin', value: 'Souss-Massa, Morocco' },
-        { label: 'Extraction', value: 'First Cold Press' },
-        { label: 'Certifications', value: 'ECOCERT / USDA Organic / ISO 22716' },
-        { label: 'Lead Time', value: '10–15 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Argania Spinosa Kernel Oil' },
-        { label: 'Origine', value: 'Souss-Massa, Maroc' },
-        { label: 'Extraction', value: 'Première pression à froid' },
-        { label: 'Certifications', value: 'ECOCERT / USDA Organic / ISO 22716' },
-        { label: 'Délai', value: '10 à 15 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Argania Spinosa Kernel Oil' },
-        { label: 'المنشأ', value: 'سوس ماسة، المغرب' },
-        { label: 'الاستخلاص', value: 'عصر أول على البارد' },
-        { label: 'الشهادات', value: 'ECOCERT / USDA Organic / ISO 22716' },
-        { label: 'مدة التجهيز', value: '10–15 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Argania Spinosa Kernel Oil' },
-        { label: 'Origen', value: 'Souss-Massa, Marruecos' },
-        { label: 'Extracción', value: 'Primera presión en frío' },
-        { label: 'Certificaciones', value: 'ECOCERT / USDA Organic / ISO 22716' },
-        { label: 'Plazo', value: '10–15 días hábiles' },
-      ],
-    },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
   },
   {
-    slug: 'prickly-pear-seed-oil',
-    image: 'prickly-pear',
-    category: {
-      en: 'Luxury Facial Oils',
-      fr: 'Huiles Visage Précieuses',
-      ar: 'زيوت الوجه الفاخرة',
-      es: 'Aceites Faciales de Lujo',
+    "slug": "prickly-pear-seed-oil",
+    "image": "prickly-pear-product",
+    "collection": "face",
+    "category": {
+      "en": "Facial skincare",
+      "fr": "Soins du visage",
+      "ar": "العناية بالوجه",
+      "es": "Cuidado facial"
     },
-    name: {
-      en: 'Prickly Pear Seed Oil (Elixir)',
-      fr: 'Huile de Pépins de Figue de Barbarie',
-      ar: 'زيت بذور التين الشوكي',
-      es: 'Aceite de Semillas de Higo Chumbo',
+    "name": {
+      "en": "Prickly pear seed oil — private label",
+      "fr": "Huile de pépins de figue de Barbarie — marque privée",
+      "ar": "زيت بذور التين الشوكي بعلامتك الخاصة",
+      "es": "Aceite de semilla de higo chumbo — marca propia"
     },
-    shortDesc: {
-      en: 'Ultra-rare anti-aging facial oil rich in vitamin E and linoleic acid, cold-pressed from Moroccan Opuntia ficus-indica seeds.',
-      fr: 'Huile anti-âge d’exception riche en vitamine E et acide linoléique, pressée à froid à partir de graines marocaines.',
-      ar: 'زيت نادر لمكافحة الشيخوخة غني بفيتامين E وحمض اللينوليك، معصور على البارد من بذور التين الشوكي المغربي.',
-      es: 'Aceite antiedad ultra-raro rico en vitamina E y ácido linoleico, prensado en frío en Marruecos.',
+    "shortDesc": {
+      "en": "Develop a premium face-oil reference with a clear ingredient identity.",
+      "fr": "Développez une huile visage premium à l’identité clairement définie.",
+      "ar": "طور زيتاً مميزاً للوجه بهوية مكونات واضحة.",
+      "es": "Desarrolla un aceite facial premium con identidad clara."
     },
-    description: {
-      en: 'Often called nature’s botanical botox, Moroccan Prickly Pear Seed Oil requires nearly one ton of fruit to produce a single liter of oil. Its exceptionally high tocopherol and phytosterol profile targets fine lines, dark circles, and loss of firmness.',
-      fr: 'Surnommée le botox végétal, l’huile de pépins de figue de Barbarie marocaine nécessite près d’une tonne de fruits pour un litre d’huile. Sa richesse exceptionnelle en tocophérols cible rides, cernes et perte de fermeté.',
-      ar: 'يُعرف زيت بذور التين الشوكي المغربي بفعاليته العالية في تجديد البشرة، حيث يتطلب إنتاج لتر واحد منه قرابة طن من الثمار. يستهدف الخطوط الدقيقة والهالات السوداء وفقدان المرونة.',
-      es: 'Conocido como el bótox vegetal natural, requiere casi una tonelada de frutos por litro. Su alto contenido en tocoferoles y fitoesteroles combate líneas finas, ojeras y flacidez.',
+    "description": {
+      "en": "Specify whether you need pure seed oil or a finished oil blend. Before approving packaging, compare the sample, ingredient declaration, extraction method and batch analysis. Agree the actual volume and label claims for your market.",
+      "fr": "Précisez si vous souhaitez une huile de pépins pure ou un mélange fini. Comparez l’échantillon, la liste d’ingrédients, la méthode d’extraction et l’analyse du lot. Validez le volume et les allégations de l’étiquette.",
+      "ar": "حدد ما إذا كنت تحتاج زيت البذور الخالص أو خليطاً نهائياً. قارن العينة وبيان المكونات وطريقة الاستخلاص وتحليل الدفعة، واعتمد الحجم وادعاءات الملصق.",
+      "es": "Aclara si necesitas aceite puro de semillas o una mezcla terminada. Compara la muestra, ingredientes, extracción y análisis del lote; aprueba el volumen y las declaraciones de la etiqueta."
     },
-    moq: {
-      en: 'MOQ: 50 units',
-      fr: 'MOQ : 50 unités',
-      ar: 'الحد الأدنى: 50 وحدة',
-      es: 'MOQ: 50 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '15 ml, 30 ml UV-protected glass dropper with custom box',
-      fr: 'Flacon pipette verre anti-UV 15 ml, 30 ml avec étui personnalisé',
-      ar: 'قنينات زجاجية 15 مل أو 30 مل بقطارة وعلبة مخصصة',
-      es: 'Frasco gotero anti-UV de 15 ml, 30 ml con caja personalizada',
+    "packaging": {
+      "en": "Small-format bottle; actual capacity and closure agreed in the brief.",
+      "fr": "Petit flacon ; capacité et fermeture à valider dans le cahier des charges.",
+      "ar": "عبوة صغيرة؛ السعة والغطاء يحددان في الطلب.",
+      "es": "Frasco pequeño; capacidad y cierre acordados en el proyecto."
     },
-    benefits: {
-      en: [
-        'Highest natural vitamin E concentration among botanical oils',
-        'Visibly brightens under-eye dark circles and evens skin tone',
-        'Fast-absorbing dry-touch texture suitable for all skin types',
-        'Ideal hero SKU for luxury clean-beauty skincare lines',
+    "benefits": {
+      "en": [
+        "Confirm seed oil rather than fruit macerate.",
+        "Approve a sample and light-protective packaging.",
+        "Agree claims supported by the supplied documents."
       ],
-      fr: [
-        'Plus forte concentration naturelle en vitamine E parmi les huiles végétales',
-        'Éclaircit visiblement les cernes et unifie le teint',
-        'Texture sèche à absorption rapide adaptée à tous les types de peau',
-        'Référence phare idéale pour les gammes de soins premium',
+      "fr": [
+        "Confirmer l’huile de pépins plutôt qu’un macérat.",
+        "Valider un échantillon et un flacon protecteur.",
+        "Valider les allégations documentées."
       ],
-      ar: [
-        'أعلى تركيز طبيعي لفيتامين E بين الزيوت النباتية',
-        'يفتح الهالات السوداء تحت العين ويوحد لون البشرة',
-        'ملمس جاف سريع الامتصاص يناسب جميع أنواع البشرة',
-        'منتج مثالي للعلامات التجارية الفاخرة للعناية بالبشرة',
+      "ar": [
+        "تحقق من أنه زيت البذور وليس منقوع الثمار.",
+        "اعتمد العينة والعبوة الحامية من الضوء.",
+        "اعتمد الادعاءات المدعومة بالوثائق."
       ],
-      es: [
-        'Mayor concentración natural de vitamina E entre los aceites vegetales',
-        'Ilumina visiblemente las ojeras y unifica el tono',
-        'Textura seca de rápida absorción apta para todo tipo de piel',
-        'Producto estrella ideal para líneas de cosmética premium',
-      ],
+      "es": [
+        "Confirma aceite de semillas y no macerado de fruto.",
+        "Aprueba muestra y envase protector de la luz.",
+        "Acuerda declaraciones respaldadas por documentos."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Opuntia Ficus-Indica Seed Oil' },
-        { label: 'Origin', value: 'Sidi Ifni & Ait Baamrane, Morocco' },
-        { label: 'Extraction', value: 'Cold-pressed, unrefined' },
-        { label: 'Certifications', value: 'ECOCERT / Organic' },
-        { label: 'Lead Time', value: '12–15 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Opuntia Ficus-Indica Seed Oil' },
-        { label: 'Origine', value: 'Sidi Ifni & Ait Baamrane, Maroc' },
-        { label: 'Extraction', value: 'Pressée à froid, non raffinée' },
-        { label: 'Certifications', value: 'ECOCERT / Bio' },
-        { label: 'Délai', value: '12 à 15 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Opuntia Ficus-Indica Seed Oil' },
-        { label: 'المنشأ', value: 'سيدي إفني وآيت باعمران، المغرب' },
-        { label: 'الاستخلاص', value: 'عصر على البارد، غير مكرر' },
-        { label: 'الشهادات', value: 'ECOCERT / عضوي' },
-        { label: 'مدة التجهيز', value: '12–15 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Opuntia Ficus-Indica Seed Oil' },
-        { label: 'Origen', value: 'Sidi Ifni y Ait Baamrane, Marruecos' },
-        { label: 'Extracción', value: 'Prensado en frío, sin refinar' },
-        { label: 'Certificaciones', value: 'ECOCERT / Orgánico' },
-        { label: 'Plazo', value: '12–15 días hábiles' },
-      ],
-    },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
   },
   {
-    slug: 'moroccan-black-soap',
-    image: 'black-soap',
-    category: {
-      en: 'Hammam & Body',
-      fr: 'Hammam & Corps',
-      ar: 'الحمام المغربي والجسم',
-      es: 'Hammam y Cuerpo',
+    "slug": "moroccan-black-soap",
+    "image": "black-soap",
+    "collection": "body",
+    "category": {
+      "en": "Body care",
+      "fr": "Soins du corps",
+      "ar": "العناية بالجسم",
+      "es": "Cuidado corporal"
     },
-    name: {
-      en: 'Traditional Moroccan Black Soap (Beldi)',
-      fr: 'Savon Noir Marocain Traditionnel (Beldi)',
-      ar: 'الصابون البلدي المغربي الأصيل',
-      es: 'Jabón Negro Marroquí Tradicional (Beldi)',
+    "name": {
+      "en": "Beldi black soap — private label",
+      "fr": "Savon noir beldi — marque privée",
+      "ar": "الصابون البلدي بعلامتك الخاصة",
+      "es": "Jabón negro beldi — marca propia"
     },
-    shortDesc: {
-      en: 'Authentic olive-oil paste enriched with eucalyptus or argan for gentle enzymatic exfoliation and spa rituals.',
-      fr: 'Pâte authentique à l’huile d’olive enrichie à l’eucalyptus ou à l’argan pour une exfoliation douce.',
-      ar: 'عجينة زيت الزيتون الأصيلة غنية بالأوكالبتوس أو الأركان لتقشير لطيف وتجربة حمام مغربي متكاملة.',
-      es: 'Pasta auténtica de aceite de oliva enriquecida con eucalipto o argán para una exfoliación suave.',
+    "shortDesc": {
+      "en": "Create a branded cleansing paste for a body-care or hammam collection.",
+      "fr": "Créez une pâte nettoyante à votre marque pour le corps ou le hammam.",
+      "ar": "طور معجون تنظيف باسم علامتك للعناية بالجسم أو الحمام.",
+      "es": "Crea una pasta limpiadora de marca para cuerpo o hammam."
     },
-    description: {
-      en: 'Crafted from saponified Moroccan olive oil and crushed black olives, our Beldi Black Soap prepares the skin for deep exfoliation with a Kessa glove. Available in classic unscented, eucalyptus, rose, or argan-infused variants.',
-      fr: 'Élaboré à partir d’huile d’olive marocaine saponifiée et d’olives noires broyées, notre savon noir Beldi prépare la peau au gommage au gant Kessa. Disponible nature, eucalyptus, rose ou argan.',
-      ar: 'مصنوع من زيت الزيتون المغربي المصبن والزيتون الأسود، يهيئ الصابون البلدي البشرة للتقشير العميق بليفة الكيس. متوفر طبيعي أو بالأوكالبتوس أو الورد أو الأركان.',
-      es: 'Elaborado con aceite de oliva marroquí saponificado y aceitunas negras trituradas, prepara la piel para la exfoliación con guante Kessa. Disponible natural, eucalipto, rosa o argán.',
+    "description": {
+      "en": "Start with the intended ritual and jar format. Request the actual formula, pH specification, scent options and stability information. Approve a sample and instructions before label printing; avoid claims that mechanical exfoliation treats medical conditions.",
+      "fr": "Partez du rituel visé et du format de pot. Demandez la formule, le pH, les parfums disponibles et les données de stabilité. Validez l’échantillon et les instructions avant impression ; évitez les allégations médicales.",
+      "ar": "ابدأ بتحديد الطقس المقصود والعبوة. اطلب التركيبة ومواصفة الحموضة والروائح المتاحة والثبات. اعتمد العينة وتعليمات الاستعمال قبل الطباعة وتجنب الادعاءات الطبية.",
+      "es": "Parte del ritual y del formato de tarro. Solicita fórmula, pH, aromas y estabilidad. Aprueba la muestra e instrucciones antes de imprimir; evita afirmaciones médicas."
     },
-    moq: {
-      en: 'MOQ: 100 units',
-      fr: 'MOQ : 100 unités',
-      ar: 'الحد الأدنى: 100 وحدة',
-      es: 'MOQ: 100 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '200 g, 250 g, 500 gPET or glass jar with custom lid & label',
-      fr: 'Pot PET ou verre 200 g, 250 g, 500 g avec étiquette personnalisée',
-      ar: 'عبوات 200 غ، 250 غ، 500 غ من الزجاج أو PET مع ملصق مخصص',
-      es: 'Tarro PET o vidrio de 200 g, 250 g, 500 g con etiqueta personalizada',
+    "packaging": {
+      "en": "Jar or other suitable paste container; confirm sizes and seals.",
+      "fr": "Pot ou contenant pour pâte ; formats et scellés à confirmer.",
+      "ar": "عبوة مناسبة للمعجون؛ الأحجام والأختام للتأكيد.",
+      "es": "Tarro u otro envase para pasta; confirma tamaños y sellos."
     },
-    benefits: {
-      en: [
-        'Softens dead skin cells without harsh abrasive microbeads',
-        'Rich in vitamin E and olive polyphenols to keep skin supple',
-        'Custom fragrance options: Eucalyptus, Damask Rose, Orange Blossom, Argan',
-        'Ready for spa, hammam, and retail body-care collections',
+    "benefits": {
+      "en": [
+        "Agree texture and scent before ordering.",
+        "Check closure and jar compatibility.",
+        "Prepare appropriate body-use instructions."
       ],
-      fr: [
-        'Ramollit les cellules mortes sans microbilles abrasives',
-        'Riche en vitamine E et polyphénols d’olive pour une peau souple',
-        'Parfums sur mesure : Eucalyptus, Rose de Damas, Fleur d’Oranger, Argan',
-        'Idéal pour les spas, hammams et gammes corps',
+      "fr": [
+        "Valider texture et parfum.",
+        "Vérifier le pot et sa fermeture.",
+        "Préparer les instructions d’usage corporel."
       ],
-      ar: [
-        'يزيل الخلايا الميتة بلطف دون حبيبات كاشطة قاسية',
-        'غني بفيتامين E وبوليفينولات الزيتون للحفاظ على نعومة البشرة',
-        'متوفر بروائح مخصصة: الأوكالبتوس، الورد، زهر البرتقال، الأركان',
-        'مثالي لمراكز السبا والحمام المغربي وعلامات العناية بالجسم',
+      "ar": [
+        "اعتمد القوام والرائحة.",
+        "تحقق من توافق العبوة والغطاء.",
+        "جهز تعليمات استعمال الجسم."
       ],
-      es: [
-        'Suaviza las células muertas sin microesferas abrasivas',
-        'Rico en vitamina E y polifenoles de oliva para una piel flexible',
-        'Aromas a medida: Eucalipto, Rosa Damascena, Azahar, Argán',
-        'Listo para spas, hammams y líneas corporales',
-      ],
+      "es": [
+        "Acuerda textura y aroma.",
+        "Comprueba compatibilidad de tarro y cierre.",
+        "Prepara instrucciones de uso corporal."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Aqua, Olea Europaea Fruit Oil, Potassium Hydroxide' },
-        { label: 'Origin', value: 'Marrakech, Morocco' },
-        { label: 'Texture', value: 'Smooth dark amber paste' },
-        { label: 'Shelf Life', value: '24 months' },
-        { label: 'Lead Time', value: '10–14 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Aqua, Olea Europaea Fruit Oil, Potassium Hydroxide' },
-        { label: 'Origine', value: 'Marrakech, Maroc' },
-        { label: 'Texture', value: 'Pâte onctueuse ambre foncé' },
-        { label: 'Conservation', value: '24 mois' },
-        { label: 'Délai', value: '10 à 14 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Aqua, Olea Europaea Fruit Oil, Potassium Hydroxide' },
-        { label: 'المنشأ', value: 'مراكش، المغرب' },
-        { label: 'القوام', value: 'عجينة ناعمة داكنة' },
-        { label: 'مدة الصلاحية', value: '24 شهراً' },
-        { label: 'مدة التجهيز', value: '10–14 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Aqua, Olea Europaea Fruit Oil, Potassium Hydroxide' },
-        { label: 'Origen', value: 'Marrakech, Marruecos' },
-        { label: 'Textura', value: 'Pasta suave ámbar oscuro' },
-        { label: 'Vida útil', value: '24 meses' },
-        { label: 'Plazo', value: '10–14 días hábiles' },
-      ],
-    },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
   },
   {
-    slug: 'atlas-ghassoul-clay',
-    image: 'ghassoul-powder',
-    category: {
-      en: 'Clays & Masks',
-      fr: 'Argiles & Masques',
-      ar: 'الطين والأقنعة',
-      es: 'Arcillas y Mascarillas',
+    "slug": "atlas-ghassoul-clay",
+    "image": "ghassoul-powder",
+    "collection": "hammam",
+    "category": {
+      "en": "Hammam & spa",
+      "fr": "Hammam et spa",
+      "ar": "الحمام والسبا",
+      "es": "Hammam y spa"
     },
-    name: {
-      en: 'Atlas Mountains Ghassoul Clay',
-      fr: 'Argile Ghassoul de l’Atlas',
-      ar: 'طين الغاسول المغربي من جبال الأطلس',
-      es: 'Arcilla Ghassoul del Atlas',
+    "name": {
+      "en": "Ghassoul clay for your brand",
+      "fr": "Argile ghassoul pour votre marque",
+      "ar": "الغاسول لعلامتك التجارية",
+      "es": "Arcilla ghassoul para tu marca"
     },
-    shortDesc: {
-      en: 'Mineral-rich volcanic clay from the Middle Atlas, finely milled for purifying face masks, body wraps, and hair cleansers.',
-      fr: 'Argile volcanique riche en minéraux du Moyen Atlas, finement moulue pour masques visage, corps et cheveux.',
-      ar: 'طين بركاني غني بالمعادن من الأطلس المتوسط، مطحون بدقة لأقنعة الوجه والجسم وتنظيف الشعر.',
-      es: 'Arcilla volcánica rica en minerales del Atlas Medio, molida finamente para mascarillas faciales, corporales y capilares.',
+    "shortDesc": {
+      "en": "Plan a dry clay mask or hammam product with your own packaging.",
+      "fr": "Préparez un masque d’argile sèche ou un produit hammam à votre marque.",
+      "ar": "خطط لقناع طيني جاف أو منتج حمام باسم علامتك.",
+      "es": "Planifica una mascarilla de arcilla seca o producto de hammam con tu marca."
     },
-    description: {
-      en: 'Harvested exclusively from the Moulouya valley in Morocco’s Middle Atlas, our Ghassoul (Rhassoul) clay is sun-dried and micro-milled for effortless mixing. Naturally rich in silica, magnesium, and calcium, it absorbs excess sebum without stripping natural moisture.',
-      fr: 'Récolté exclusivement dans la vallée de la Moulouya au Moyen Atlas, notre ghassoul est séché au soleil et micronisé. Naturellement riche en silice, magnésium et calcium, il absorbe l’excès de sébum sans dessécher.',
-      ar: 'يُستخرج حصرياً من وادي ملوية في الأطلس المتوسط بالمغرب، ويُجفف تحت أشعة الشمس ويُطحن بدقة لسهولة الخلط. غني بالسيليكا والمغنيسيوم والكالسيوم، يمتص الدهون الزائدة دون تجفيف البشرة.',
-      es: 'Extraída exclusivamente del valle del Muluya en el Atlas Medio, nuestra arcilla Ghassoul se seca al sol y se microniza. Rica en sílice, magnesio y calcio, absorbe el exceso de sebo sin resecar.',
+    "description": {
+      "en": "Define the physical format and whether the customer will mix it before use. Confirm mineral identity, particle size, contaminant testing and packaging that limits moisture. A ready-mixed mask is a separate formulation and requires its own validation.",
+      "fr": "Définissez le format et si le client doit le mélanger avant usage. Confirmez l’identité minérale, la granulométrie, les contaminants et la protection contre l’humidité. Un masque prêt à l’emploi est une formule distincte à valider.",
+      "ar": "حدد الشكل وما إذا كان المستخدم سيخلطه قبل الاستعمال. تحقق من الهوية المعدنية والنعومة واختبارات الملوثات والحماية من الرطوبة. القناع الجاهز تركيبة مستقلة تحتاج اعتماداً خاصاً.",
+      "es": "Define el formato y si el cliente lo mezclará antes de usar. Confirma identidad mineral, tamaño de partícula, contaminantes y protección de humedad. Una mascarilla preparada requiere validación propia."
     },
-    moq: {
-      en: 'MOQ: 100 units',
-      fr: 'MOQ : 100 unités',
-      ar: 'الحد الأدنى: 100 وحدة',
-      es: 'MOQ: 100 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '150 g, 250 g, 500 g kraft pouch, jar, or bulk 25 kg',
-      fr: 'Sachet kraft, pot 150 g, 250 g, 500 g ou vrac 25 kg',
-      ar: 'أكياس كرافت أو عبوات 150 غ، 250 غ، 500 غ أو بالجملة 25 كغ',
-      es: 'Bolsa kraft o tarro de 150 g, 250 g, 500 g o a granel 25 kg',
+    "packaging": {
+      "en": "Pouch or jar for dry material; actual packaging confirmed in quote.",
+      "fr": "Sachet ou pot pour matière sèche ; emballage confirmé sur devis.",
+      "ar": "كيس أو عبوة للمادة الجافة؛ التغليف حسب العرض.",
+      "es": "Bolsa o tarro para material seco; envase confirmado en presupuesto."
     },
-    benefits: {
-      en: [
-        'Detoxifies pores and balances oily or combination skin',
-        'Adds natural volume and softness when used as a hair mask',
-        '100% natural, preservative-free, and vegan-friendly',
-        'Available as superfine powder or traditional sun-dried flakes',
+    "benefits": {
+      "en": [
+        "Confirm powder or pieces if offered.",
+        "Specify dry or ready-to-use format.",
+        "Approve moisture protection and preparation instructions."
       ],
-      fr: [
-        'Détoxifie les pores et équilibre les peaux mixtes à grasses',
-        'Apporte volume et douceur en masque capillaire naturel',
-        '100% naturel, sans conservateurs et vegan',
-        'Disponible en poudre ultrafine ou en plaquettes traditionnelles',
+      "fr": [
+        "Confirmer poudre ou morceaux si disponibles.",
+        "Préciser sec ou prêt à l’emploi.",
+        "Valider protection contre l’humidité et préparation."
       ],
-      ar: [
-        'ينقي المسام ويوازن البشرة الدهنية والمختلطة',
-        'يمنح الشعر حجماً طبيعياً ونعومة عند استخدامه كقناع للشعر',
-        'طبيعي 100%، خالٍ من المواد الحافظة ومناسب للنباتيين',
-        'متوفر على شكل بودرة ناعمة جداً أو رقائق تقليدية',
+      "ar": [
+        "تحقق من المسحوق أو القطع إن توفرت.",
+        "حدد الجاف أو الجاهز للاستعمال.",
+        "اعتمد الحماية من الرطوبة وطريقة التحضير."
       ],
-      es: [
-        'Desintoxica los poros y equilibra pieles mixtas o grasas',
-        'Aporta volumen natural y suavidad como mascarilla capilar',
-        '100% natural, sin conservantes y apto para veganos',
-        'Disponible en polvo superfino o láminas tradicionales',
-      ],
+      "es": [
+        "Confirma polvo o piezas si existen.",
+        "Define formato seco o listo para usar.",
+        "Aprueba protección de humedad y preparación."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Moroccan Lava Clay' },
-        { label: 'Origin', value: 'Middle Atlas, Morocco' },
-        { label: 'Mesh Size', value: '200–300 mesh (micro-milled)' },
-        { label: 'Certifications', value: 'COSMOS / Natural Origin' },
-        { label: 'Lead Time', value: '7–12 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Moroccan Lava Clay' },
-        { label: 'Origine', value: 'Moyen Atlas, Maroc' },
-        { label: 'Granulométrie', value: '200–300 mesh (micronisé)' },
-        { label: 'Certifications', value: 'COSMOS / Origine Naturelle' },
-        { label: 'Délai', value: '7 à 12 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Moroccan Lava Clay' },
-        { label: 'المنشأ', value: 'الأطلس المتوسط، المغرب' },
-        { label: 'النعومة', value: '200–300 mesh (مطحون بدقة)' },
-        { label: 'الشهادات', value: 'COSMOS / أصل طبيعي' },
-        { label: 'مدة التجهيز', value: '7–12 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Moroccan Lava Clay' },
-        { label: 'Origen', value: 'Atlas Medio, Marruecos' },
-        { label: 'Granulometría', value: '200–300 mesh (micronizado)' },
-        { label: 'Certificaciones', value: 'COSMOS / Origen Natural' },
-        { label: 'Plazo', value: '7–12 días hábiles' },
-      ],
-    },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
   },
   {
-    slug: 'damask-rose-water',
-    image: 'rose-petals',
-    category: {
-      en: 'Floral Hydrosols',
-      fr: 'Hydrolats Floraux',
-      ar: 'المياه المقطرة',
-      es: 'Hidrolatos Florales',
+    "slug": "damask-rose-water",
+    "image": "rose-petals",
+    "collection": "face",
+    "category": {
+      "en": "Facial skincare",
+      "fr": "Soins du visage",
+      "ar": "العناية بالوجه",
+      "es": "Cuidado facial"
     },
-    name: {
-      en: 'Kelaat M’Gouna Damask Rose Water',
-      fr: 'Eau de Rose de Damas (Kelaat M’Gouna)',
-      ar: 'ماء الورد الدمشقي (قلعة مكونة)',
-      es: 'Agua de Rosa Damascena (Kelaat M’Gouna)',
+    "name": {
+      "en": "Damask rose water — private label",
+      "fr": "Eau de rose de Damas — marque privée",
+      "ar": "ماء الورد الدمشقي بعلامتك الخاصة",
+      "es": "Agua de rosa de Damas — marca propia"
     },
-    shortDesc: {
-      en: 'Steam-distilled organic Rosa damascena hydrosol from Morocco’s Valley of Roses for soothing facial mists and toners.',
-      fr: 'Hydrolat bio distillé à la vapeur de Rosa damascena de la Vallée des Roses pour brumes et toniques.',
-      ar: 'ماء ورد عضوي مقطر بالبخار من قلعة مكونة، مثالي كتونر مهدئ وبخاخ منعش للوجه.',
-      es: 'Hidrolato orgánico destilado al vapor de Rosa damascena del Valle de las Rosas para tónicos y brumas.',
+    "shortDesc": {
+      "en": "Develop a floral-water reference for a skincare collection.",
+      "fr": "Développez une eau florale pour une gamme de soins.",
+      "ar": "طور منتج ماء زهري لمجموعة العناية.",
+      "es": "Desarrolla un agua floral para una línea de cuidado."
     },
-    description: {
-      en: 'Distilled in copper stills from hand-picked Rosa damascena petals in Kelaat M’Gouna, our pure rose hydrosol calms redness, hydrates, and balances skin pH. Free from synthetic fragrance or alcohol.',
-      fr: 'Distillé en alambic à partir de pétales cueillis à la main à Kelaat M’Gouna, notre hydrolat pur apaise les rougeurs, hydrate et équilibre le pH cutané sans alcool ni parfum synthétique.',
-      ar: 'مقطر بالبخار من بتلات الورد الدمشقي المقطوفة يدوياً في قلعة مكونة، يهدئ الاحمرار ويرطب البشرة ويوازن درجة حموضتها، خالٍ تماماً من الكحول والعطور الصناعية.',
-      es: 'Destilado al vapor de pétalos recogidos a mano en Kelaat M’Gouna, calma el enrojecimiento, hidrata y equilibra el pH de la piel sin alcohol ni fragancias sintéticas.',
+    "description": {
+      "en": "Specify whether you want a single hydrosol or a formulated mist. Confirm ingredient identity, preservation system, microbiological specifications and spray compatibility. Agree the intended use and storage instructions before approving the label.",
+      "fr": "Précisez hydrolat seul ou brume formulée. Confirmez l’identité, le système de conservation, les spécifications microbiologiques et la compatibilité du spray. Validez l’usage et le stockage avant l’étiquette.",
+      "ar": "حدد هل تريد ماءً مقطراً منفرداً أم رذاذاً مركباً. تحقق من هوية المكونات ونظام الحفظ والمواصفات الميكروبيولوجية وتوافق البخاخ. اعتمد الاستعمال والتخزين قبل الملصق.",
+      "es": "Aclara si quieres hidrolato solo o bruma formulada. Confirma identidad, conservación, especificaciones microbiológicas y compatibilidad del pulverizador. Aprueba uso y almacenamiento antes de etiquetar."
     },
-    moq: {
-      en: 'MOQ: 100 units',
-      fr: 'MOQ : 100 unités',
-      ar: 'الحد الأدنى: 100 وحدة',
-      es: 'MOQ: 100 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '100 ml, 200 ml glass mist spray bottle',
-      fr: 'Flacon spray verre 100 ml, 200 ml',
-      ar: 'بخاخ زجاجي 100 مل أو 200 مل',
-      es: 'Frasco pulverizador de vidrio de 100 ml, 200 ml',
+    "packaging": {
+      "en": "Spray bottle; fill volume and storage requirements to confirm.",
+      "fr": "Flacon spray ; volume et stockage à confirmer.",
+      "ar": "عبوة بخاخ؛ الحجم والتخزين للتأكيد.",
+      "es": "Frasco pulverizador; volumen y almacenamiento a confirmar."
     },
-    benefits: {
-      en: [
-        'Instantly refreshes, tones, and calms sensitive or irritated skin',
-        '100% steam-distilled hydrosol — never diluted with tap water or synthetic scent',
-        'Ideal base for facial mists, clay mask activators, and soothing toners',
-        'Delicate natural floral aroma',
+    "benefits": {
+      "en": [
+        "Confirm hydrosol or finished mist.",
+        "Review preservation and microbiology.",
+        "Choose spray closure and label instructions."
       ],
-      fr: [
-        'Rafraîchit, tonifie et apaise instantanément les peaux sensibles',
-        'Hydrolat 100% distillé à la vapeur, sans dilution ni parfum synthétique',
-        'Base idéale pour brumes visage, toniques et activateurs de masques',
-        'Parfum floral naturel délicat',
+      "fr": [
+        "Confirmer hydrolat ou brume.",
+        "Vérifier conservation et microbiologie.",
+        "Choisir spray et instructions."
       ],
-      ar: [
-        'ينعش البشرة الحساسة ويهدئها ويرطبها فوراً',
-        'مقطر بالبخار 100% بدون تخفيف أو عطور صناعية',
-        'مثالي كبخاخ للوجه أو تونر أو لخلط أقنعة الطين',
-        'رائحة زهرية طبيعية لطيفة',
+      "ar": [
+        "حدد ماءً مقطراً أو رذاذاً نهائياً.",
+        "راجع الحفظ والميكروبيولوجيا.",
+        "اختر البخاخ والتعليمات."
       ],
-      es: [
-        'Refresca, tonifica y calma al instante las pieles sensibles',
-        'Hidrolato 100% destilado al vapor, sin diluciones ni perfumes sintéticos',
-        'Base ideal para brumas faciales, tónicos y activadores de mascarillas',
-        'Aroma floral natural y delicado',
-      ],
+      "es": [
+        "Confirma hidrolato o bruma.",
+        "Revisa conservación y microbiología.",
+        "Elige pulverizador e instrucciones."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Rosa Damascena Flower Water' },
-        { label: 'Origin', value: 'Kelaat M’Gouna, Morocco' },
-        { label: 'Method', value: 'Steam Distillation' },
-        { label: 'pH', value: '4.5 – 5.5' },
-        { label: 'Lead Time', value: '10–14 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Rosa Damascena Flower Water' },
-        { label: 'Origine', value: 'Kelaat M’Gouna, Maroc' },
-        { label: 'Méthode', value: 'Distillation à la vapeur' },
-        { label: 'pH', value: '4.5 – 5.5' },
-        { label: 'Délai', value: '10 à 14 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Rosa Damascena Flower Water' },
-        { label: 'المنشأ', value: 'قلعة مكونة، المغرب' },
-        { label: 'الطريقة', value: 'تقطير بالبخار' },
-        { label: 'درجة الحموضة (pH)', value: '4.5 – 5.5' },
-        { label: 'مدة التجهيز', value: '10–14 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Rosa Damascena Flower Water' },
-        { label: 'Origen', value: 'Kelaat M’Gouna, Marruecos' },
-        { label: 'Método', value: 'Destilación al vapor' },
-        { label: 'pH', value: '4.5 – 5.5' },
-        { label: 'Plazo', value: '10–14 días hábiles' },
-      ],
-    },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
   },
   {
-    slug: 'sidr-herbal-powder',
-    image: 'herbal-powders',
-    category: {
-      en: 'Hair & Botanical Powders',
-      fr: 'Poudres Capillaires & Botaniques',
-      ar: 'الأعشاب والبودرة النباتية',
-      es: 'Polvos Capilares y Botánicos',
+    "slug": "sidr-herbal-powder",
+    "image": "sidr-powder",
+    "collection": "hair",
+    "category": {
+      "en": "Hair care",
+      "fr": "Soins capillaires",
+      "ar": "العناية بالشعر",
+      "es": "Cuidado capilar"
     },
-    name: {
-      en: 'Moroccan Sidr & Botanical Hair Powder',
-      fr: 'Poudre de Sidr & Plantes Capillaires',
-      ar: 'بودرة السدر المغربي والأعشاب للشعر',
-      es: 'Polvo de Sidr y Plantas Capilares',
+    "name": {
+      "en": "Sidr powder — private label",
+      "fr": "Poudre de sidr — marque privée",
+      "ar": "مسحوق السدر بعلامتك الخاصة",
+      "es": "Polvo de sidr — marca propia"
     },
-    shortDesc: {
-      en: 'Finely sifted Ziziphus spina-christi leaf powder for gentle, sulfate-free hair cleansing, volume, and scalp care.',
-      fr: 'Poudre de feuilles de Sidr finement tamisée pour un lavage doux sans sulfate, volume et soin du cuir chevelu.',
-      ar: 'مسحوق أوراق السدر المغربي المنخول بدقة لتنظيف الشعر بلطف بدون سلفات، وتعزيز الكثافة وصحة الفروة.',
-      es: 'Polvo de hojas de Sidr finamente tamizado para lavado suave sin sulfatos, volumen y cuidado del cuero cabelludo.',
+    "shortDesc": {
+      "en": "Plan a dry botanical product for a hair-care collection.",
+      "fr": "Préparez un produit botanique sec pour une gamme capillaire.",
+      "ar": "خطط لمنتج نباتي جاف لمجموعة العناية بالشعر.",
+      "es": "Planifica un producto botánico seco para cuidado capilar."
     },
-    description: {
-      en: 'Rich in natural saponins and mucilage, our Moroccan Sidr powder cleanses hair and scalp gently without stripping natural oils or fading color. Can be supplied pure or custom-blended with henna, amla, or rosemary.',
-      fr: 'Riche en saponines naturelles et mucilages, notre poudre de Sidr marocaine nettoie en douceur sans agresser le cuir chevelu ni ternir la couleur. Disponible pure ou en mélange sur mesure.',
-      ar: 'غنية بالصابونين الطبيعي، تنظف بودرة السدر المغربي الشعر وفروة الرأس بلطف دون تجريدهما من الزيوت الطبيعية. متوفرة نقية أو ممزوجة حسب الطلب مع الحناء أو إكليل الجبل.',
-      es: 'Rica en saponinas naturales y mucílagos, limpia suavemente el cabello y el cuero cabelludo sin resecar ni alterar el color. Disponible pura o en mezclas personalizadas.',
+    "description": {
+      "en": "Before selecting a hair-wash powder, verify the botanical species, plant part, particle size and contaminant specifications. Decide whether to offer a single ingredient or a validated blend; approve handling, mixing and storage instructions for the actual product.",
+      "fr": "Avant de choisir une poudre lavante, vérifiez l’espèce botanique, la partie utilisée, la granulométrie et les contaminants. Définissez ingrédient seul ou mélange validé ; approuvez les instructions de manipulation, mélange et stockage.",
+      "ar": "قبل اختيار مسحوق غسل الشعر، تحقق من النوع النباتي والجزء المستعمل والنعومة والملوثات. حدد المكون المنفرد أو الخليط المعتمد، واعتمد تعليمات التحضير والتخزين.",
+      "es": "Antes de elegir un polvo de lavado, verifica especie botánica, parte vegetal, tamaño de partícula y contaminantes. Define ingrediente único o mezcla validada; aprueba manipulación, mezcla y almacenamiento."
     },
-    moq: {
-      en: 'MOQ: 100 units',
-      fr: 'MOQ : 100 unités',
-      ar: 'الحد الأدنى: 100 وحدة',
-      es: 'MOQ: 100 unidades',
+    "moq": {
+      "en": "MOQ confirmed in quote",
+      "fr": "Minimum sur devis",
+      "ar": "الحد الأدنى حسب العرض",
+      "es": "Mínimo según presupuesto"
     },
-    packaging: {
-      en: '150 g, 250 g resealable pouch or jar',
-      fr: 'Sachet zip ou pot 150 g, 250 g',
-      ar: 'كيس قابل للإغلاق أو علبة 150 غ، 250 غ',
-      es: 'Bolsa con cierre o tarro de 150 g, 250 g',
+    "packaging": {
+      "en": "Dry-product pouch or jar; format and fill weight confirmed in quote.",
+      "fr": "Sachet ou pot sec ; format et poids sur devis.",
+      "ar": "كيس أو عبوة جافة؛ الشكل والوزن حسب العرض.",
+      "es": "Bolsa o tarro seco; formato y peso según presupuesto."
     },
-    benefits: {
-      en: [
-        'Cleanses scalp gently thanks to natural plant saponins',
-        'Boosts hair volume, thickness, and natural shine',
-        'Soothes itchy or sensitive scalps',
-        '100% pure botanical powder with zero additives',
+    "benefits": {
+      "en": [
+        "Confirm botanical identity before label printing.",
+        "Check dry-powder handling and moisture protection.",
+        "Agree preparation and storage guidance."
       ],
-      fr: [
-        'Nettoie le cuir chevelu en douceur grâce aux saponines végétales',
-        'Apporte volume, densité et brillance naturelle',
-        'Apaise les cuirs chevelus sensibles ou irrités',
-        'Poudre botanique 100% pure sans aucun additif',
+      "fr": [
+        "Confirmer l’identité botanique avant impression.",
+        "Vérifier manipulation et protection contre l’humidité.",
+        "Valider préparation et stockage."
       ],
-      ar: [
-        'ينظف فروة الرأس بلطف بفضل الصابونين النباتي الطبيعي',
-        'يعزز كثافة الشعر وحجمه ولمعانه الطبيعي',
-        'يهدئ فروة الرأس الحساسة',
-        'بودرة نباتية نقية 100% بدون أي إضافات',
+      "ar": [
+        "تحقق من الهوية النباتية قبل الطباعة.",
+        "راجع التعامل مع المسحوق والحماية من الرطوبة.",
+        "اعتمد التحضير والتخزين."
       ],
-      es: [
-        'Limpia el cuero cabelludo suavemente gracias a las saponinas naturales',
-        'Aporta volumen, densidad y brillo natural al cabello',
-        'Calma los cueros cabelludos sensibles o irritados',
-        'Polvo botánico 100% puro sin aditivos',
-      ],
+      "es": [
+        "Confirma identidad botánica antes de imprimir.",
+        "Revisa manejo y protección de humedad.",
+        "Acuerda preparación y almacenamiento."
+      ]
     },
-    specs: {
-      en: [
-        { label: 'INCI Name', value: 'Ziziphus Spina-Christi Leaf Powder' },
-        { label: 'Origin', value: 'Southern Morocco' },
-        { label: 'Mesh Size', value: '200 mesh (triple-sifted)' },
-        { label: 'Certifications', value: '100% Natural / Vegan' },
-        { label: 'Lead Time', value: '7–12 business days' },
+    "specs": {
+      "en": [
+        {
+          "label": "Formula / grade",
+          "value": "Confirm against approved sample"
+        },
+        {
+          "label": "Batch documents",
+          "value": "Request applicable documents"
+        },
+        {
+          "label": "Packaging / MOQ",
+          "value": "Confirm in written quote"
+        }
       ],
-      fr: [
-        { label: 'Nom INCI', value: 'Ziziphus Spina-Christi Leaf Powder' },
-        { label: 'Origine', value: 'Sud du Maroc' },
-        { label: 'Granulométrie', value: '200 mesh (triple tamisage)' },
-        { label: 'Certifications', value: '100% Naturel / Vegan' },
-        { label: 'Délai', value: '7 à 12 jours ouvrés' },
+      "fr": [
+        {
+          "label": "Formule / grade",
+          "value": "À confirmer sur échantillon validé"
+        },
+        {
+          "label": "Documents de lot",
+          "value": "Demander les documents applicables"
+        },
+        {
+          "label": "Emballage / minimum",
+          "value": "À confirmer sur devis écrit"
+        }
       ],
-      ar: [
-        { label: 'الاسم العلمي (INCI)', value: 'Ziziphus Spina-Christi Leaf Powder' },
-        { label: 'المنشأ', value: 'جنوب المغرب' },
-        { label: 'النعومة', value: '200 mesh (منخول ثلاث مرات)' },
-        { label: 'الشهادات', value: 'طبيعي 100% / نباتي' },
-        { label: 'مدة التجهيز', value: '7–12 يوم عمل' },
+      "ar": [
+        {
+          "label": "التركيبة / الدرجة",
+          "value": "تؤكد بالعينة المعتمدة"
+        },
+        {
+          "label": "وثائق الدفعة",
+          "value": "اطلب الوثائق المناسبة"
+        },
+        {
+          "label": "التغليف / الحد الأدنى",
+          "value": "يؤكد في عرض مكتوب"
+        }
       ],
-      es: [
-        { label: 'Nombre INCI', value: 'Ziziphus Spina-Christi Leaf Powder' },
-        { label: 'Origen', value: 'Sur de Marruecos' },
-        { label: 'Granulometría', value: '200 mesh (triple tamizado)' },
-        { label: 'Certificaciones', value: '100% Natural / Vegano' },
-        { label: 'Plazo', value: '7–12 días hábiles' },
-      ],
-    },
-  },
+      "es": [
+        {
+          "label": "Fórmula / grado",
+          "value": "Confirmar con muestra aprobada"
+        },
+        {
+          "label": "Documentos del lote",
+          "value": "Solicitar documentos aplicables"
+        },
+        {
+          "label": "Envase / mínimo",
+          "value": "Confirmar en presupuesto escrito"
+        }
+      ]
+    }
+  }
 ];
 
-export function getProduct(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
+export function getProduct(slug: string): Product | undefined { return PRODUCTS.find(p => p.slug === slug); }

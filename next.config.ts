@@ -13,13 +13,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { inlineCss: true },
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'moroccanprivatelabel.com' },
-      { protocol: 'https', hostname: 'www.moroccanorganica.com' },
-    ],
-  },
+  images: { unoptimized: true },
   async headers() {
     const h = [...securityHeaders];
     // Keep staging / preview deployments out of search indexes.

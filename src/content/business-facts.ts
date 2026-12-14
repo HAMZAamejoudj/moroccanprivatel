@@ -9,12 +9,12 @@ export const business = {
   legalName: 'Moroccan Private Label', // TODO(owner): registered company name, legal form, ICE/RC numbers
   domain: 'https://moroccanprivatelabel.com',
   email: 'inquiry@moroccanprivatelabel.com', // confirmed by owner 2026-12-08
-  phoneDisplay: '+212 648-273228',
-  phoneE164: '+212648273228',
-  whatsappUrl: 'https://wa.me/212648273228',
+  phoneDisplay: '+212 726-864565',
+  phoneE164: '+212726864565',
+  whatsappUrl: 'https://wa.me/212726864565',
   address: {
     // confirmed by owner 2026-12-08 (Plus Code JW8W+XC8)
-    street: 'Rue El Bayrouni',
+    street: 'Almassar',
     plusCode: 'JW8W+XC8',
     city: 'Marrakech',
     postalCode: '40150',
